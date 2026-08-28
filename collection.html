@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>図鑑 | ディズニー豆知識カード</title>
+  <meta name="theme-color" content="#0b1230">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page page-collection">
+    <header class="page-header">
+      <a class="back-link" href="index.html">← ホーム</a>
+      <h1>豆知識図鑑</h1>
+    </header>
+
+    <section class="card-surface overall-progress">
+      <p>ぜんたいの進捗</p>
+      <p id="overall-text" class="overall-text">0 / 187 件</p>
+      <div class="progress-bar"><div class="progress-bar-fill" id="overall-bar-fill"></div></div>
+    </section>
+
+    <section class="card-surface">
+      <h2>カテゴリ別</h2>
+      <ul id="category-list" class="category-list"></ul>
+    </section>
+
+    <section class="card-surface">
+      <h2>お気に入り</h2>
+      <ul id="favorite-list" class="favorite-list"></ul>
+      <p id="favorite-empty" class="empty-hint" hidden>まだお気に入りはありません。カードをめくって★をタップしてみましょう。</p>
+    </section>
+
+    <button type="button" id="reset-btn" class="danger-btn">進捗をリセット</button>
+  </div>
+
+  <script type="module" src="js/collection.js"></script>
+</body>
+</html>
