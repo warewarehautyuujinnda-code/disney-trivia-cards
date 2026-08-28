@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ディズニー豆知識カード</title>
+  <meta name="theme-color" content="#0b1230">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page page-home">
+    <header class="hero">
+      <p class="hero-eyebrow">✨ WELCOME TO THE PARK ✨</p>
+      <h1>ディズニー豆知識カード</h1>
+      <p class="hero-sub">待ち時間に、パークがもっと好きになる豆知識を。</p>
+    </header>
+
+    <section class="daily-fact card-surface">
+      <p class="daily-fact-label">今日の一豆知識</p>
+      <p class="daily-fact-emoji" id="daily-fact-emoji">✨</p>
+      <p class="daily-fact-text" id="daily-fact-text">読み込み中...</p>
+    </section>
+
+    <section class="progress-summary card-surface">
+      <p id="progress-text">0 / 187 件読みました</p>
+      <div class="progress-bar"><div class="progress-bar-fill" id="progress-bar-fill"></div></div>
+    </section>
+
+    <nav class="nav-cards">
+      <a class="nav-card" href="cards.html">
+        <span class="nav-card-emoji">🃏</span>
+        <span class="nav-card-title">カードをめくる</span>
+        <span class="nav-card-desc">豆知識カードを読んで集めよう</span>
+      </a>
+      <a class="nav-card" href="collection.html">
+        <span class="nav-card-emoji">📖</span>
+        <span class="nav-card-title">図鑑を見る</span>
+        <span class="nav-card-desc">集めた豆知識とお気に入りを確認</span>
+      </a>
+    </nav>
+  </div>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>
