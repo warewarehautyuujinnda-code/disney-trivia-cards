@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>カードをめくる | ディズニー豆知識カード</title>
+  <meta name="theme-color" content="#0b1230">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page page-cards">
+    <header class="page-header">
+      <a class="back-link" href="index.html">← ホーム</a>
+      <h1>豆知識カード</h1>
+    </header>
+
+    <button type="button" id="filter-toggle" class="filter-toggle">🔍 <span id="filter-summary">すべてのカテゴリ / すべての難易度</span></button>
+
+    <section id="filter-panel" class="filter-panel" hidden>
+      <p class="filter-group-label">カテゴリ</p>
+      <div id="category-chips" class="chip-group"></div>
+      <p class="filter-group-label">難易度</p>
+      <div id="difficulty-chips" class="chip-group"></div>
+      <label class="unread-only-label">
+        <input type="checkbox" id="unread-only">
+        未読のみ表示
+      </label>
+    </section>
+
+    <section id="deck-area" class="deck-area">
+      <p id="position-text" class="position-text">0 / 0</p>
+      <div id="fact-card" class="fact-card">
+        <div class="fact-card-face fact-card-front">
+          <p class="fact-card-emoji" id="card-front-emoji">✨</p>
+          <p class="fact-card-category" id="card-front-category">カテゴリ</p>
+          <p class="fact-card-stars" id="card-front-stars">★☆☆</p>
+          <p class="fact-card-hint">タップしてめくる</p>
+        </div>
+        <div class="fact-card-face fact-card-back">
+          <p class="fact-card-back-category" id="card-back-category">カテゴリ</p>
+          <p class="fact-card-text" id="card-back-text">豆知識のテキストがここに入ります。</p>
+          <button type="button" id="favorite-btn" class="favorite-btn">☆ お気に入りに追加</button>
+          <p class="fact-card-hint">タップで次のカードへ</p>
+        </div>
+      </div>
+      <div class="deck-nav">
+        <button type="button" id="prev-btn" class="nav-btn">← 前へ</button>
+        <button type="button" id="next-btn" class="nav-btn">次へ →</button>
+      </div>
+    </section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <p>この条件のカードはありません。</p>
+      <button type="button" id="clear-unread-only" class="text-btn">未読のみ表示を解除する</button>
+    </section>
+  </div>
+
+  <script type="module" src="js/cards.js"></script>
+</body>
+</html>
