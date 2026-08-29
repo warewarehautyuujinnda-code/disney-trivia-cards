@@ -1,5 +1,5 @@
 import { loadTriviaData, categoryEmoji, shuffle, difficultyStars } from './data.js';
-import { isRead, markAsRead, isFavorite, toggleFavorite } from './storage.js';
+import { getReadIds, markAsRead, isFavorite, toggleFavorite } from './storage.js';
 
 const state = {
   facts: [],
@@ -61,11 +61,11 @@ function buildFilterUI() {
   });
 
   els.difficultyChips.innerHTML = '';
-  [['easy', '★☆☆ かんたん'], ['medium', '★★☆ ふつう'], ['hard', '★★★ マニア']].forEach(([key, label]) => {
+  [['easy', 'かんたん'], ['medium', 'ふつう'], ['hard', 'マニア']].forEach(([key, label]) => {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'chip';
-    chip.textContent = label;
+    chip.textContent = `${difficultyStars(key)} ${label}`;
     chip.dataset.difficulty = key;
     chip.addEventListener('click', () => {
       if (state.selectedDifficulties.has(key)) {
@@ -90,10 +90,11 @@ function syncChipStyles() {
 }
 
 function filteredFacts() {
+  const readIds = getReadIds();
   return state.facts.filter((f) => {
     if (state.selectedCategories.size > 0 && !state.selectedCategories.has(f.category)) return false;
     if (state.selectedDifficulties.size > 0 && !state.selectedDifficulties.has(f.difficulty)) return false;
-    if (state.unreadOnly && isRead(f.id)) return false;
+    if (state.unreadOnly && readIds.has(f.id)) return false;
     return true;
   });
 }
@@ -127,6 +128,7 @@ function render() {
   if (state.deck.length === 0) {
     els.deckArea.hidden = true;
     els.emptyState.hidden = false;
+    els.positionText.textContent = '0 / 0';
     return;
   }
   els.deckArea.hidden = false;
@@ -194,20 +196,27 @@ function bindEvents() {
   els.prevBtn.addEventListener('click', goPrev);
   els.nextBtn.addEventListener('click', goNext);
   els.clearUnreadOnly.addEventListener('click', () => {
+    state.selectedCategories.clear();
+    state.selectedDifficulties.clear();
     state.unreadOnly = false;
     onFilterChange();
   });
 }
 
 async function init() {
-  cacheEls();
-  const data = await loadTriviaData();
-  state.facts = data.facts;
-  state.categories = data.categories;
-  buildFilterUI();
-  bindEvents();
-  updateFilterSummary();
-  rebuildDeck();
+  try {
+    cacheEls();
+    const data = await loadTriviaData();
+    state.facts = data.facts;
+    state.categories = data.categories;
+    buildFilterUI();
+    bindEvents();
+    updateFilterSummary();
+    rebuildDeck();
+  } catch (err) {
+    console.error(err);
+    els.positionText.textContent = '豆知識データを読み込めませんでした。電波の良い場所で再度お試しください。';
+  }
 }
 
 init();

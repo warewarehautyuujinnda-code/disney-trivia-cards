@@ -1,17 +1,26 @@
 import { loadTriviaData, categoryEmoji } from './data.js';
 import { getReadIds, getFavoriteIds, resetProgress } from './storage.js';
 
-async function init() {
-  const data = await loadTriviaData();
-  const facts = data.facts;
-  const categories = data.categories;
-  const readIds = getReadIds();
-  const favoriteIds = getFavoriteIds();
+async function renderAll() {
+  try {
+    const data = await loadTriviaData();
+    const facts = data.facts;
+    const categories = data.categories;
+    const readIds = getReadIds();
+    const favoriteIds = getFavoriteIds();
 
-  renderOverall(facts, readIds);
-  renderCategories(categories, facts, readIds);
-  renderFavorites(facts, favoriteIds);
+    renderOverall(facts, readIds);
+    renderCategories(categories, facts, readIds);
+    renderFavorites(facts, favoriteIds);
+  } catch (err) {
+    console.error(err);
+    document.getElementById('overall-text').textContent = '豆知識データを読み込めませんでした。電波の良い場所で再度お試しください。';
+  }
+}
+
+function init() {
   bindReset();
+  renderAll();
 }
 
 function renderOverall(facts, readIds) {
@@ -31,13 +40,25 @@ function renderCategories(categories, facts, readIds) {
 
     const li = document.createElement('li');
     li.className = 'category-row';
-    li.innerHTML = `
-      <div class="category-row-label">
-        <span>${categoryEmoji(cat.id)} ${cat.name}</span>
-        <span>${readCount} / ${catFacts.length}</span>
-      </div>
-      <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
-    `;
+
+    const labelRow = document.createElement('div');
+    labelRow.className = 'category-row-label';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = `${categoryEmoji(cat.id)} ${cat.name}`;
+    const countSpan = document.createElement('span');
+    countSpan.textContent = `${readCount} / ${catFacts.length}`;
+    labelRow.appendChild(nameSpan);
+    labelRow.appendChild(countSpan);
+
+    const bar = document.createElement('div');
+    bar.className = 'progress-bar';
+    const barFill = document.createElement('div');
+    barFill.className = 'progress-bar-fill';
+    barFill.style.width = `${pct}%`;
+    bar.appendChild(barFill);
+
+    li.appendChild(labelRow);
+    li.appendChild(bar);
     list.appendChild(li);
   });
 }
@@ -70,3 +91,9 @@ function bindReset() {
 }
 
 init();
+
+// bfcache経由の復元(戻る操作など)では再実行されず進捗表示が古いまま残るため、
+// pageshowで復元を検知してデータの再描画のみ行う(イベント登録は再実行しない)。
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) renderAll();
+});

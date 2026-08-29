@@ -15,6 +15,10 @@
 
 * { box-sizing: border-box; }
 
+/* [hidden] alone loses to any author-origin `display` rule below (e.g. `display: flex`),
+   so elements toggled via the `hidden` attribute/property must force it explicitly. */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   background: radial-gradient(circle at 50% -10%, #1c2450 0%, var(--color-bg) 55%);

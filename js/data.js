@@ -3,6 +3,9 @@ let cachedData = null;
 export async function loadTriviaData() {
   if (cachedData) return cachedData;
   const res = await fetch('data/disney_trivia.json');
+  if (!res.ok) {
+    throw new Error(`豆知識データの取得に失敗しました (status: ${res.status})`);
+  }
   cachedData = await res.json();
   return cachedData;
 }
